@@ -9,11 +9,9 @@
       * [Actions](#actions)
       * [Models](#models)
       * [Postgresql](#postgresql)
-   * Tools
-      * Logger
-      * MyErrors
-* Client
-   * To-Do
+   * [Tools](#tools)
+      * [Logger](#logger)
+      * [MyErrors](#myerrors)
 ---
 ## Introduction
 This Wiki is here to help contributors work independently and easily use others tools.
@@ -56,9 +54,9 @@ All others request to the server will use WebSockets.
 
    ex: `user.updateConnection({id: 42, connected: 1312358dgadg78 })`
 
-5. Arguments are objects that will be destructured ex:
-         
-   `const updateConnection = ({ id, connected }) => { ... };`
+5. Arguments are objects that will be destructured 
+
+   ex:   `const updateConnection = ({ id, connected }) => { ... };`
 
 6. The return value is an object with only the new data `return { result: true };`
 7. Models folder organisation goes like this:
@@ -68,3 +66,46 @@ All others request to the server will use WebSockets.
 ### postgresql
 
 not much to say
+
+## Tools
+
+### Logger
+Logger use winston package, you can see the documentation [here](https://github.com/winstonjs/winston).
+We use Logger to log info, errors, warning, and success or failure messages from the Actions.
+Logged errors are also saved in a log file.
+
+Logger work like this: 
+
+`logger.info('Socket is saved');` => [2017-11-29T17:16:07.101Z] [info]: Socket is saved
+
+### MyErrors
+
+MyError is a core tool in the server Actions.
+It is used to create error that can be returned and emitted to the client.
+It also log the error in the console.
+
+To use it you need to import `"matcha/server/errors"`
+Here is an exemple:
+                
+                const myError = require('../../../errors');
+
+                const error = {
+                    tooLong: myError.newFailure({
+                        log: length => `User email is too long (${length}) characters`,
+                        message: length => `Your email is too long (${length}),
+                        254 characters max.`,
+                    }),
+                    format: myError.newFailure({
+                        log: 'User email contain forbidden characters',
+                        message: 'Your email should respect asked format',
+                    }),
+                };
+
+                const validateEmail = ({ email }) => {
+                   const regex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}
+                   [a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+
+                   if (email.length > 254) { return error.tooLong(email.length); }
+                   if (!regex.test(email)) { return error.format(); }
+                   return null;
+                };
