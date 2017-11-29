@@ -1,4 +1,4 @@
-![matcha-logo](https://cdn.dribbble.com/users/5976/screenshots/2177131/open-uri20150803-3-ctg323)
+![matcha-logo](https://image.ibb.co/duxasw/Screen_Shot_2017_11_29_at_2_36_39_PM.png)
 # Welcome to the Matcha wiki!
 
 ## Summary
