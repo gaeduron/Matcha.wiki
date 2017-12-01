@@ -25,7 +25,7 @@ All subsequent requests to the server will use WebSockets.
 ![architecture-schema](https://image.ibb.co/eeWksw/Screen_Shot_2017_11_29_at_4_22_32_PM.png)
 ### Socket
 **Everything start with a socket listener:**
-1. Located at `“matcha/server/socket/listeners/myListener.js”`.
+1. Located at `“matcha/server/socket/listeners/yourListener.js”`.
 2. This socket listener call the associated _[Action](#action) function_.
 3. Look for errors in the _Action response_ ex:
 `{ error: 'Oups, something went wrong' }`
@@ -33,7 +33,7 @@ All subsequent requests to the server will use WebSockets.
 
 ### Action
 **The Action function manage all the Steps:**
-1. Located at `“matcha/server/actions/MyAction.js”`.
+1. Located at `“matcha/server/actions/yourAction.js”`.
 2. It import all needed Models, like the user model.
 3. Manage the [data flow](#data-flow) between each steps.
 4. Check for **errors** at each step, any occurring error is immediately returned
