@@ -19,7 +19,7 @@ Every change to the **architecture** or creation of new **tools** is documented 
 
 ## Server
 HTTP is only used to send the React application, and to start the Websocket connexion (HTTP handshake).
-All others subsequent requests to the server will use WebSockets. 
+All subsequent requests to the server will use WebSockets. 
 
 ## Architecture
 ![architecture-schema](https://image.ibb.co/eeWksw/Screen_Shot_2017_11_29_at_4_22_32_PM.png)
