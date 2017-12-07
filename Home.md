@@ -54,7 +54,7 @@ All subsequent requests to the server will use WebSockets.
 
 4. You can access any steps or paths with `yourModel.yourStep(object);`
 
-   ex: ```javascript user.updateConnection({id: 42, connected: 1312358dgadg78 })```
+   ex:   `user.updateConnection({id: 42, connected: 1312358dgadg78 })`
 
 5. Arguments are objects that will be destructured 
 
