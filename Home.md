@@ -254,16 +254,16 @@ Exemple:
 
 ### Chat
 
-Event name: `"notificationChat"`
+Event name: ```"notificationChat"```
 
 Argument:
-```
+
 		{
 			login: **string** user login,
 			message: **string** user message,
 			profilePicture: **string** profile picture url
 		}
-```
+
 Exemple:
 
 		socket.emit(
