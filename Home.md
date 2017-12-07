@@ -254,18 +254,21 @@ Exemple:
 
 ### Chat
 
-Event name: ```"notificationChat"```
+Event name:
+```javascript
+"notificationChat"
+```
 
 Argument:
-
+```javascript
 		{
 			login: **string** user login,
 			message: **string** user message,
 			profilePicture: **string** profile picture url
 		}
-
+```
 Exemple:
-
+```javascript
 		socket.emit(
 			'notificationChat',
 			{
@@ -274,3 +277,4 @@ Exemple:
 				profilePicture,
 			},
 		);
+```
