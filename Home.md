@@ -12,6 +12,8 @@
    * [Tools](#tools)
       * [Logger](#logger)
       * [MyErrors](#myerrors)
+* [Client](#Client)
+   * [Notifications](#notifications)   
 ---
 ## Introduction
 This Wiki is here to help contributors work independently and easily use others tools.
@@ -109,3 +111,63 @@ Here is an exemple:
                    if (!regex.test(email)) { return error.format(); }
                    return null;
                 };
+
+## Client
+## Notifications
+
+You can trigger notifications from the server with websocket. All you need to do is emit on the socket one of theses events:
+
+### Success
+Event name: `"notificationSuccess"`
+Argument: _string_ ex:`"Password reset successful !"`
+Exemple:
+				socket.emit(
+					'notification_success',
+					'Password reset successful, you can now login !'
+				);
+
+### Info
+Event name: `"notificationInfo"`
+Argument: **string** ex: `"Please check your inbox"`
+Exemple:
+
+		socket.emit(
+			'notificationInfo',
+			'Please check your inbox'
+		);
+
+### Warning
+Event name: `"notificationWarning"`
+Argument: **string** ex: `"Your data is outdated"`
+Exemple:
+
+		socket.emit(
+			'notificationWarning',
+			'Your data is outdated'
+		);
+
+### Error
+Event name: `"notificationError"`
+Argument: **string** ex: `"Wrong password"`
+Exemple:
+
+		socket.emit(
+			'notificationError',
+			'Wrong Password'
+		);
+
+### Visit
+Event name: `"notificationVisit"`
+Argument:	{
+				login: **string** user login,
+				profilePicture: **string** profile picture url
+			}
+Exemple:
+
+		socket.emit(
+			'notificationInfo',
+			{
+				login,
+				profilePicture,
+			},
+		);
