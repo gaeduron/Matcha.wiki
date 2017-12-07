@@ -88,29 +88,30 @@ It also log the error in the console.
 
 To use it you need to import `"matcha/server/errors"`
 Here is an exemple:
-                
-                const myError = require('../../../errors');
+```javascript
+const myError = require('../../../errors');
 
-                const error = {
-                    tooLong: myError.newFailure({
-                        log: length => `User email is too long (${length}) characters`,
-                        message: length => `Your email is too long (${length}),
-                        254 characters max.`,
-                    }),
-                    format: myError.newFailure({
-                        log: 'User email contain forbidden characters',
-                        message: 'Your email should respect asked format',
-                    }),
-                };
+const error = {
+   tooLong: myError.newFailure({
+      log: length => `User email is too long (${length}) characters`,
+      message: length => `Your email is too long (${length}),
+      254 characters max.`,
+   }),
+   format: myError.newFailure({
+      log: 'User email contain forbidden characters',
+      message: 'Your email should respect asked format',
+   }),
+};
 
-                const validateEmail = ({ email }) => {
-                   const regex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}
+const validateEmail = ({ email }) => {
+   const regex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}
                    [a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
 
-                   if (email.length > 254) { return error.tooLong(email.length); }
-                   if (!regex.test(email)) { return error.format(); }
-                   return null;
-                };
+   if (email.length > 254) { return error.tooLong(email.length); }
+   if (!regex.test(email)) { return error.format(); }
+   return null;
+};
+```
 
 ## Client
 ## Notifications
