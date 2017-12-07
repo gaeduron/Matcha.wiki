@@ -173,10 +173,13 @@ Exemple:
 
 Event name: `"notificationVisit"`
 
-Argument:	{
-				login: **string** user login,
-				profilePicture: **string** profile picture url
-			}
+Argument:
+			
+		{
+			login: **string** user login,
+			profilePicture: **string** profile picture url
+		}
+
 Exemple:
 
 		socket.emit(
@@ -191,10 +194,12 @@ Exemple:
 
 Event name: `"notificationLike"`
 
-Argument:	{
-				login: **string** user login,
-				profilePicture: **string** profile picture url
-			}
+Argument:
+		{
+			login: **string** user login,
+			profilePicture: **string** profile picture url
+		}
+
 Exemple:
 
 		socket.emit(
@@ -209,10 +214,13 @@ Exemple:
 
 Event name: `"notificationUnlike"`
 
-Argument:	{
-				login: **string** user login,
-				profilePicture: **string** profile picture url
-			}
+Argument:
+	
+		{
+			login: **string** user login,
+			profilePicture: **string** profile picture url
+		}
+
 Exemple:
 
 		socket.emit(
@@ -227,10 +235,13 @@ Exemple:
 
 Event name: `"notificationMatch"`
 
-Argument:	{
-				login: **string** user login,
-				profilePicture: **string** profile picture url
-			}
+Argument:
+
+		{
+			login: **string** user login,
+			profilePicture: **string** profile picture url
+		}
+
 Exemple:
 
 		socket.emit(
@@ -245,11 +256,14 @@ Exemple:
 
 Event name: `"notificationChat"`
 
-Argument:	{
-				login: **string** user login,
-				message: **string** user message,
-				profilePicture: **string** profile picture url
-			}
+Argument:
+
+		{
+			login: **string** user login,
+			message: **string** user message,
+			profilePicture: **string** profile picture url
+		}
+
 Exemple:
 
 		socket.emit(
