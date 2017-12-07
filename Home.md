@@ -12,7 +12,7 @@
    * [Tools](#tools)
       * [Logger](#logger)
       * [MyErrors](#myerrors)
-* [Client](#Client)
+* [Client](#client)
    * [Notifications](#notifications)   
 ---
 ## Introduction
@@ -118,17 +118,24 @@ Here is an exemple:
 You can trigger notifications from the server with websocket. All you need to do is emit on the socket one of theses events:
 
 ### Success
+
 Event name: `"notificationSuccess"`
+
 Argument: _string_ ex:`"Password reset successful !"`
+
 Exemple:
-				socket.emit(
-					'notification_success',
-					'Password reset successful, you can now login !'
-				);
+
+		socket.emit(
+			'notification_success',
+			'Password reset successful, you can now login !'
+		);
 
 ### Info
+
 Event name: `"notificationInfo"`
+
 Argument: **string** ex: `"Please check your inbox"`
+
 Exemple:
 
 		socket.emit(
@@ -137,8 +144,11 @@ Exemple:
 		);
 
 ### Warning
+
 Event name: `"notificationWarning"`
+
 Argument: **string** ex: `"Your data is outdated"`
+
 Exemple:
 
 		socket.emit(
@@ -147,8 +157,11 @@ Exemple:
 		);
 
 ### Error
+
 Event name: `"notificationError"`
+
 Argument: **string** ex: `"Wrong password"`
+
 Exemple:
 
 		socket.emit(
@@ -157,7 +170,9 @@ Exemple:
 		);
 
 ### Visit
+
 Event name: `"notificationVisit"`
+
 Argument:	{
 				login: **string** user login,
 				profilePicture: **string** profile picture url
@@ -168,6 +183,80 @@ Exemple:
 			'notificationInfo',
 			{
 				login,
+				profilePicture,
+			},
+		);
+
+### Like
+
+Event name: `"notificationLike"`
+
+Argument:	{
+				login: **string** user login,
+				profilePicture: **string** profile picture url
+			}
+Exemple:
+
+		socket.emit(
+			'notificationLike',
+			{
+				login,
+				profilePicture,
+			},
+		);
+
+### Unlike
+
+Event name: `"notificationUnlike"`
+
+Argument:	{
+				login: **string** user login,
+				profilePicture: **string** profile picture url
+			}
+Exemple:
+
+		socket.emit(
+			'notificationUnlike',
+			{
+				login,
+				profilePicture,
+			},
+		);
+
+### Match
+
+Event name: `"notificationMatch"`
+
+Argument:	{
+				login: **string** user login,
+				profilePicture: **string** profile picture url
+			}
+Exemple:
+
+		socket.emit(
+			'notificationMatch',
+			{
+				login,
+				profilePicture,
+			},
+		);
+
+### Chat
+
+Event name: `"notificationChat"`
+
+Argument:	{
+				login: **string** user login,
+				message: **string** user message,
+				profilePicture: **string** profile picture url
+			}
+Exemple:
+
+		socket.emit(
+			'notificationChat',
+			{
+				login,
+				message,
 				profilePicture,
 			},
 		);
