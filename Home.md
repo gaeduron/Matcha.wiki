@@ -3,6 +3,7 @@
 
 ## Summary
 * [Introduction](#introduction)
+* [API](#api)
 * [Server](#server)
    * [Architecture](#architecture)
       * [Socket](#socket)
@@ -18,6 +19,50 @@
 ## Introduction
 This Wiki is here to help contributors work independently and easily use others tools.
 Every change to the **architecture** or creation of new **tools** is documented here.
+
+## API
+To setup Matcha on your computer, you will need to create a Postgresql database, a cloudinary account and a facebook app. 
+### Postgresql
+I hosted my database on heroku, I would recommend you to do so too.
+
+How to do this:
+
+1 - Go to heroku.com and create a new server
+
+2 - Add to your heroku server a Postgresql database (this will give you a database url)
+
+3 - Create a file at the root of the project with this command and don't forget to replace the url: 
+
+> echo 'DATABASE_URL=your-database-url' > .env.development
+
+4 - You now have to use this schema in the database 
+https://github.com/gaeduron/Matcha/blob/master/server/postgresql/databaseSchema.js
+
+To do so use the heroku pg CLI to connect to your database and register the schema
+
+### Cloudinary
+
+1 - create an account
+
+2 - change in this file the cloudinary URL 
+
+>src/components/photo/PhotoUploader.js
+>
+>line 187 : 		const url = `https://api.cloudinary.com/v1_1/${cloudName}/upload`;
+
+### Facebook
+
+- create an app and get your keys once more
+
+### .env.development
+You should have a .env.development like this
+
+>%>cat .env.development
+>
+>DATABASE_URL=your-url
+>
+>FB_CLIENT_SECRET=your-key
+
 
 ## Server
 HTTP is only used to send the React application, and to start the Websocket connexion (HTTP handshake).
